@@ -1,25 +1,23 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
+        int n = s.size();
         map<char,int>mp;
-        int m = t.size();
+        int st = -1;
         for(auto it:t)
         {
             mp[it]++;
         }
-        int l =0;
-        int r = 0;
-        int n = s.size();
-        int cnt = 0;
         int ans = 1e9;
-        int st = -1;
+        int l = 0,r = 0;
+        int cnt = 0;
         while(r < n)
         {
             if(mp[s[r]] > 0) cnt++;
             mp[s[r]]--;
-            while(cnt == m)
+            while(cnt == t.size())
             {
-                if(r-l+1 < ans)
+                if(ans > (r-l+1))
                 {
                     ans = r-l+1;
                     st = l;
@@ -28,11 +26,9 @@ public:
                 if(mp[s[l]] > 0) cnt--;
                 l++;
             }
-            
             r++;
         }
         if(st == -1) return "";
-        string res = s.substr(st,ans);
-        return res;
+        return s.substr(st,ans);
     }
 };
